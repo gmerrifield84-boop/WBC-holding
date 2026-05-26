@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wilderness Basics Course — Sierra Club · Back Soon</title>
+<meta name="description" content="The Wilderness Basics Course site is getting an upgrade. Back on the trail shortly." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --night-1:#101d18;
+    --night-2:#16271f;
+    --dusk:#234136;
+    --pine:#2f5246;
+    --sand:#e9dcc0;
+    --sand-dim:#c7b894;
+    --cream:#f6efdf;
+    --amber:#e0a14c;
+    --amber-deep:#c9893a;
+    --stone:#8a8f80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:"Hanken Grotesk",sans-serif;
+    background:var(--night-1);
+    color:var(--sand);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ---- atmosphere: dusk sky gradient ---- */
+  .sky{
+    position:fixed;inset:0;z-index:-3;
+    background:
+      radial-gradient(120% 80% at 78% -10%, rgba(224,161,76,.20) 0%, rgba(224,161,76,0) 42%),
+      linear-gradient(180deg,
+        var(--night-1) 0%,
+        var(--night-2) 34%,
+        var(--dusk) 70%,
+        #3a5a4b 100%);
+  }
+  /* faint topographic contours behind everything */
+  .contours{position:fixed;inset:0;z-index:-2;opacity:.10;pointer-events:none;}
+  /* stars */
+  .stars{position:fixed;inset:0;z-index:-2;pointer-events:none;}
+  .stars span{
+    position:absolute;width:2px;height:2px;border-radius:50%;
+    background:var(--cream);opacity:.0;
+    animation:twinkle 6s ease-in-out infinite;
+  }
+  @keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.85;}}
+  /* mountain ranges anchored to bottom */
+  .ridges{position:fixed;left:0;right:0;bottom:0;z-index:-1;width:100%;pointer-events:none;}
+
+  /* ---- content ---- */
+  .wrap{
+    flex:1;
+    display:flex;flex-direction:column;justify-content:center;
+    width:min(960px,90vw);
+    margin:0 auto;
+    padding:clamp(2.5rem,8vh,6rem) 0 38vh;
+  }
+
+  .eyebrow{
+    font-size:clamp(.68rem,1.6vw,.8rem);
+    letter-spacing:.32em;text-transform:uppercase;
+    color:var(--sand-dim);font-weight:600;
+    display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+    opacity:0;animation:rise .9s .1s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .eyebrow .est{color:var(--stone);font-weight:500;letter-spacing:.22em;}
+
+  .pill{
+    display:inline-flex;align-items:center;gap:.55rem;
+    margin:1.7rem 0 1.4rem;
+    padding:.42rem .9rem .42rem .8rem;
+    border:1px solid rgba(224,161,76,.45);
+    border-radius:999px;
+    background:rgba(224,161,76,.08);
+    font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--amber);font-weight:600;
+    opacity:0;animation:rise .9s .25s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .pill .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--amber);
+    box-shadow:0 0 0 0 rgba(224,161,76,.6);
+    animation:pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(224,161,76,.55);}
+    70%{box-shadow:0 0 0 10px rgba(224,161,76,0);}
+    100%{box-shadow:0 0 0 0 rgba(224,161,76,0);}
+  }
+
+  h1{
+    font-family:"Fraunces",serif;
+    font-weight:600;
+    font-size:clamp(2.9rem,9vw,6.2rem);
+    line-height:.98;
+    letter-spacing:-.015em;
+    color:var(--cream);
+    opacity:0;animation:rise 1s .35s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  h1 em{
+    font-style:italic;font-weight:400;
+    color:var(--amber);
+  }
+
+  .lede{
+    margin-top:1.6rem;
+    max-width:36ch;
+    font-size:clamp(1.05rem,2.3vw,1.32rem);
+    line-height:1.55;
+    color:var(--sand);
+    opacity:0;animation:rise 1s .5s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .lede .soft{color:var(--sand-dim);}
+
+  .meta{
+    margin-top:2.4rem;
+    display:flex;gap:2.2rem;flex-wrap:wrap;align-items:flex-end;
+    opacity:0;animation:rise 1s .65s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .meta .label{
+    font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--stone);margin-bottom:.35rem;font-weight:600;
+  }
+  .meta .val{
+    font-family:"Fraunces",serif;font-size:1.05rem;color:var(--sand);
+  }
+
+  .cta{
+    margin-top:2.6rem;
+    opacity:0;animation:rise 1s .8s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .login{
+    display:inline-flex;align-items:center;gap:.6rem;
+    padding:.85rem 1.5rem;
+    border:1px solid rgba(233,220,192,.35);
+    border-radius:2px;
+    color:var(--cream);text-decoration:none;
+    font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
+    transition:all .35s cubic-bezier(.2,.7,.2,1);
+    background:rgba(246,239,223,.02);
+  }
+  .login:hover{
+    border-color:var(--amber);
+    color:var(--amber);
+    background:rgba(224,161,76,.07);
+    gap:.95rem;
+  }
+  .login .arrow{transition:transform .35s;}
+  .login:hover .arrow{transform:translateX(3px);}
+
+  footer{
+    position:relative;z-index:2;
+    width:min(960px,90vw);margin:0 auto;
+    padding:1.8rem 0 2.2rem;
+    border-top:1px solid rgba(233,220,192,.14);
+    font-size:.78rem;line-height:1.6;color:var(--sand-dim);
+    opacity:0;animation:rise 1s 1s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  footer strong{color:var(--sand);font-weight:600;}
+
+  @keyframes rise{
+    from{opacity:0;transform:translateY(18px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;}
+    .eyebrow,.pill,h1,.lede,.meta,.cta,footer{opacity:1!important;}
+  }
+
+  @media (max-width:560px){
+    .meta{gap:1.6rem;}
+    .wrap{padding-bottom:42vh;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="sky"></div>
+
+  <!-- topographic contour lines -->
+  <svg class="contours" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#e9dcc0" stroke-width="1">
+      <path d="M-50,520 Q300,440 600,500 T1250,470" opacity=".5"/>
+      <path d="M-50,560 Q320,480 600,545 T1250,515" opacity=".5"/>
+      <path d="M-50,600 Q340,520 600,590 T1250,560" opacity=".5"/>
+      <path d="M-50,300 Q260,250 540,300 T1250,280" opacity=".35"/>
+      <path d="M-50,340 Q260,295 540,345 T1250,322" opacity=".35"/>
+      <path d="M-50,180 Q380,150 700,190 T1250,170" opacity=".25"/>
+    </g>
+  </svg>
+
+  <!-- stars (positions/timing set inline) -->
+  <div class="stars" aria-hidden="true" id="stars"></div>
+
+  <!-- layered mountain ridges -->
+  <svg class="ridges" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <!-- far range -->
+    <path d="M0,300 L120,250 L260,290 L420,210 L560,275 L720,200 L880,260 L1040,205 L1200,270 L1320,235 L1440,280 L1440,420 L0,420 Z"
+          fill="#2c4a3e" opacity=".55"/>
+    <!-- mid range -->
+    <path d="M0,340 L150,285 L300,335 L460,260 L620,330 L780,250 L940,320 L1120,255 L1280,330 L1440,300 L1440,420 L0,420 Z"
+          fill="#21392f" opacity=".85"/>
+    <!-- near range -->
+    <path d="M0,400 L180,330 L360,390 L520,320 L700,395 L860,330 L1040,400 L1220,335 L1400,400 L1440,385 L1440,420 L0,420 Z"
+          fill="#14211c"/>
+  </svg>
+
+  <main class="wrap">
+    <div class="eyebrow">
+      Wilderness Basics Course
+      <span class="est">North County Group · Sierra Club San Diego</span>
+    </div>
+
+    <span class="pill"><span class="dot"></span>Site Under Construction</span>
+
+    <h1>Pardon our <em>trail dust.</em></h1>
+
+    <p class="lede">
+      We're re-packing the bag. The WBC site is getting an upgrade — sharper tools
+      for members, same volunteer-run course that's been getting San Diego into the
+      backcountry since the 1970s. <span class="soft">Back on the trail shortly.</span>
+    </p>
+
+    <div class="meta">
+      <div>
+        <div class="label">Classes</div>
+        <div class="val">Tuesday nights · Escondido</div>
+      </div>
+      <div>
+        <div class="label">Season</div>
+        <div class="val">January – March</div>
+      </div>
+      <div>
+        <div class="label">Outings</div>
+        <div class="val">Four weekends in the wild</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <strong>Wilderness Basics Course · North County Group</strong><br/>
+    A program of the Sierra Club San Diego Chapter, run by volunteers since the 1970s.
+    &nbsp;·&nbsp; © Wilderness Basics Course North County Group
+  </footer>
+
+  <script>
+    // scatter a handful of stars in the upper sky
+    (function(){
+      var box = document.getElementById('stars');
+      var n = 46;
+      for (var i=0;i<n;i++){
+        var s = document.createElement('span');
+        s.style.left = Math.random()*100 + 'vw';
+        s.style.top = (Math.random()*52) + 'vh';
+        var scale = 0.6 + Math.random()*1.4;
+        s.style.transform = 'scale(' + scale.toFixed(2) + ')';
+        s.style.animationDelay = (Math.random()*6).toFixed(2) + 's';
+        s.style.animationDuration = (4 + Math.random()*5).toFixed(2) + 's';
+        box.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>
